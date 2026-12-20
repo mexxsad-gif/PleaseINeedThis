@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help me...</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Courier New", monospace;
+    background: radial-gradient(circle at 50% 50%, #0a0000 0%, #000 70%);
+  }
+
+  .text {
+    color: #ff2a2a;
+    font-size: 3.5rem;
+    letter-spacing: 0.15em;
+    text-align: center;
+    filter: url(#scratches);
+    text-shadow: 0 0 8px #ff0000, 0 0 20px #ff0000, 0 0 40px #990000;
+    user-select: none;
+    -webkit-user-select: none;
+    min-height: 1.2em;
+    animation: flicker 4s infinite;
+  }
+
+  .cursor {
+    animation: blink 0.8s infinite;
+    opacity: 1;
+  }
+
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  @keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 22%, 24%, 55% { opacity: 0.55; }
+  }
+
+  @media (max-width: 640px) {
+    .text { font-size: 2rem; letter-spacing: 0.1em; }
+  }
+</style>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="scratches" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.6"
+                    numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4"
+                         xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <div class="text">
+    <span id="typed"></span><span class="cursor">_</span>
+  </div>
+
+  <script>
+  (function () {
+    var el = document.getElementById('typed');
+    var text = 'Help me...';
+    var i = 0;
+    var dir = 1;
+    var timer = null;
+
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+
+    function step() {
+      if (dir === 1) {
+        if (i < text.length) {
+          el.textContent = text.slice(0, ++i);
+          timer = setTimeout(step, rnd(90, 220));
+        } else {
+          dir = -1;
+          timer = setTimeout(step, 2200);
+        }
+      } else {
+        if (i > 0) {
+          el.textContent = text.slice(0, --i);
+          timer = setTimeout(step, 55);
+        } else {
+          dir = 1;
+          timer = setTimeout(step, 700);
+        }
+      }
+    }
+
+    step();
+
+    document.addEventListener('click', function () {
+      clearTimeout(timer);
+      i = text.length;
+      el.textContent = text;
+      dir = -1;
+      timer = setTimeout(step, 2200);
+    });
+  })();
+  </script>
+
+</body>
+</html>

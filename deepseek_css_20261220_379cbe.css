@@ -1,0 +1,48 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Courier New", monospace;
+  background: radial-gradient(circle at 50% 50%, #0a0000 0%, #000 70%);
+}
+
+.text {
+  color: #ff2a2a;
+  font-size: 3.5rem;
+  letter-spacing: 0.15em;
+  text-align: center;
+  filter: url(#scratches);
+  text-shadow: 0 0 8px #ff0000, 0 0 20px #ff0000, 0 0 40px #990000;
+  user-select: none;
+  -webkit-user-select: none;
+  min-height: 1.2em;
+  animation: flicker 4s infinite;
+}
+
+.cursor {
+  animation: blink 0.8s infinite;
+  opacity: 1;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 22%, 24%, 55% { opacity: 0.55; }
+}
+
+@media (max-width: 640px) {
+  .text { font-size: 2rem; letter-spacing: 0.1em; }
+}
